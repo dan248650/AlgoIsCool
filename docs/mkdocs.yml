@@ -1,0 +1,65 @@
+site_name: AlgoIsCool — техническая документация
+site_url: https://dan248650.github.io/AlgoIsCool/
+# TODO(issue: TBD): уточнить тему и плагины (предположительно mkdocs-material)
+theme: { name: material }
+
+docs_dir: tech-docs
+site_dir: site
+
+nav:
+  - Введение: index.md
+  - Быстрый старт: intro/quickstart.md
+  - Карта документации: intro/map.md
+  - Архитектура:
+      - Общая схема: architecture/overview.md
+      - Три представления алгоритма: architecture/representations.md
+      - Жизненный цикл запуска: architecture/lifecycle.md
+  - Backend:
+      - Модель данных: backend/data-model.md
+      - Python DSL: backend/dsl.md
+      - Компилятор python_to_low: backend/compiler.md
+      - Интерпретатор: backend/interpreter.md
+      - Структуры: backend/structures.md
+      - Протокол low-level команд: backend/protocol.md
+      - Снапшоты: backend/snapshots.md
+      - REST API: backend/api.md
+      - Расширение бэкенда: backend/extending.md
+      - Админ-API: backend/admin-api.md
+      - Маршруты пользователей: backend/users-routes.md
+  - Frontend:
+      - Страница visualize: frontend/visualize-page.md
+      - InputFormHandler: frontend/input-form-handler.md
+      - VisualizationPlayer: frontend/player.md
+      - SceneRenderer: frontend/scene-renderer.md
+      - WindowRenderer: frontend/window-renderer.md
+      - Рендереры структур: frontend/renderers.md
+      - Настройки и трансформации: frontend/settings.md
+      - Демо на главной: frontend/homepage-animation.md
+      - Отладка фронта: frontend/debugging.md
+  - Сквозные темы:
+      - Поток данных одной команды: cross/data-flow.md
+      - Формат input_data: cross/input-data.md
+      - Снапшоты и seek: cross/seek.md
+      - Мультиоконность: cross/windows.md
+      - Цвета и темы: cross/themes.md
+      - Производительность: cross/performance.md
+      - Ошибки и авторизация: cross/auth-errors.md
+  - Расширение и поддержка:
+      - Чек-листы: extend/checklists.md
+      - Пользовательская документация (приложения): extend/user-docs.md
+  - Ограничения и баги:
+      - Ограничения DSL: limits/limitations.md
+      - Известные баги: limits/bugs.md
+      - Компромиссы: limits/tradeoffs.md
+  - Разработка и деплой:
+      - Локальная среда: dev/environment.md
+      - Тесты: dev/tests.md
+      - CI/CD: dev/cicd.md
+      - Деплой: dev/deploy.md
+  - Приложения:
+      - A. Справочник low-level команд: appendix/commands.md
+      - B. Справочник методов DSL: appendix/dsl-methods.md
+      - C. Справочник input_schema: appendix/input-schema.md
+      - D. Справочник цветов и стилей: appendix/colors.md
+      - E. Полные примеры алгоритмов: appendix/examples.md
+      - F. FAQ: appendix/faq.md

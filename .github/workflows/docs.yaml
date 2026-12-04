@@ -1,0 +1,46 @@
+name: Deploy Docs to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**' # Сборка запустится только если менялось что-то в папке docs
+      - '.github/workflows/docs.yml'
+
+# Права, необходимые для публикации на GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v7
+        with:
+          python-version: 3.x
+
+      # Устанавливаем MkDocs (если используется тема Material или плагины, нужно добавить их сюда)
+      - run: pip install mkdocs mkdocs-material
+
+      # Собираем сайт, указывая путь к конфигу внутри docs/
+      - run: mkdocs build -f docs/mkdocs.yml -d site
+
+      # Загружаем собранную папку для публикации
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
