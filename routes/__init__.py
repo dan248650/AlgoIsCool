@@ -10,6 +10,8 @@ from routes.users_bp import user_bp
 
 from routes.admin_bp import admin_bp
 
+from routes.docs_bp import docs_bp
+
 
 def register_blueprints(app):
     """Регистрация всех Blueprint'ов"""
@@ -25,6 +27,8 @@ def register_blueprints(app):
     app.register_blueprint(user_bp)
 
     app.register_blueprint(admin_bp)
+
+    app.register_blueprint(docs_bp)
 
 
 def register_routes(app):

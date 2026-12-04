@@ -1,0 +1,19 @@
+{% extends 'docs/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="docs-layout">
+  <aside class="docs-sidebar">
+    <div class="docs-toc-card">
+      <p class="docs-toc-title">Разделы</p>
+      <ul>
+        {% for item in toc %}
+        <li class="toc-l{{ item.level }}"><a href="#{{ item.anchor }}">{{ item.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+  <article class="docs-content prose">
+    {{ content | safe }}
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+constructor: |
+  Vector([1, 2, 3]) — создать вектор из списка чисел
+  или Vector("1,2,3") — из строки (элементы парсятся автоматически).
+properties:
+  array: "текущий массив вектора"
+example: |
+  v = Vector([1, 2, 3])
+  v.highlight(0, "yellow")
+  wait(600)
+  v.swap(0, 2)
+  wait(600)
+
+commands:
+  highlight:
+    signature: "highlight(indices, color)"
+    desc: "Подсветить элементы (indices — число или список чисел)"
+  unhighlight:
+    signature: "unhighlight(indices)"
+    desc: "Снять подсветку с элементов"
+  set_opacity:
+    signature: "set_opacity(indices, opacity)"
+    desc: "Изменить прозрачность элементов (opacity — число)"
+  swap:
+    signature: "swap(i, j)"
+    desc: "Поменять элементы местами с анимацией"
+  set:
+    signature: "set(index, value)"
+    desc: "Присвоить элементу по индексу новое значение"
+  append:
+    signature: "append(value)"
+    desc: "Добавить элемент в конец"
+  pop:
+    signature: "pop()"
+    desc: "Удалить последний элемент"
+  insert:
+    signature: "insert(index, value)"
+    desc: "Вставить элемент по индексу (остальные сдвигаются)"
+  remove:
+    signature: "remove(index)"
+    desc: "Удалить элемент по индексу"
+  reverse:
+    signature: "reverse()"
+    desc: "Развернуть вектор"
+
+queries:
+  - value_at
+  - size

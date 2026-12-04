@@ -1,0 +1,34 @@
+constructor: |
+  Graph(data) — создать граф из словаря:
+  {"nodes": [...], "edges": [{"from": a, "to": b}, ...], "directed": False}
+  Если id узлов не заданы, они назначаются по порядковому индексу.
+properties:
+  directed: "ориентированность графа"
+example: |
+  g = Graph({"nodes": ["a", "b", "c"],
+             "edges": [{"from": 0, "to": 1}]})
+  g.highlight_node(0, "yellow")
+  wait(600)
+
+commands:
+  highlight_node:
+    signature: "highlight_node(node_id, color)"
+    desc: "Подсветить узел"
+  unhighlight_node:
+    signature: "unhighlight_node(node_id)"
+    desc: "Снять подсветку узла"
+  highlight_edge:
+    signature: "highlight_edge(from, to, color)"
+    desc: "Подсветить ребро"
+  unhighlight_edge:
+    signature: "unhighlight_edge(from, to)"
+    desc: "Снять подсветку ребра"
+  set_node_value:
+    signature: "set_node_value(node_id, value, label=None)"
+    desc: "Изменить значение узла (подпись обновится, если не задана отдельно)"
+  set_node_label:
+    signature: "set_node_label(node_id, label)"
+    desc: "Изменить подпись узла"
+
+queries:
+  - neighbors

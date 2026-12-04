@@ -26,11 +26,8 @@ class BaseInterpreter:
             'str': lambda x: str(x),
             'int': lambda x: int(x),
             'abs': lambda x: abs(x),
-            'length': lambda x: len(x),
+            'len': lambda x: len(x),
             'range': lambda *args: list(range(*args)),
-            'increment': lambda x: x + 1,
-            'decrement': lambda x: x - 1,
-            'swap': self._swap_array_elements,
             'min': lambda *args: min(*args),
             'max': lambda *args: max(*args),
             'max_or': lambda lst, default: max(lst) if lst else default,
@@ -51,11 +48,6 @@ class BaseInterpreter:
         self._call_depth = 0
         self._exec_settings = None
         self._exec_commands = None
-
-    def _swap_array_elements(self, array, i1, i2):
-        result = array.copy()
-        result[i1], result[i2] = result[i2], result[i1]
-        return result
 
     def _merge_settings(self, default: Dict, user: Dict) -> Dict:
         result = default.copy() if default else {}
@@ -341,10 +333,6 @@ class BaseInterpreter:
             # name(...) — глобальная функция.
             if head in self.functions:
                 return self.functions[head](*args)
-            if head == 'len':
-                if len(args) != 1:
-                    raise ValueError("len() takes exactly one argument")
-                return len(args[0])
             if head in self._user_functions:
                 return self._call_user_function(head, args, state)
 

@@ -1,0 +1,37 @@
+constructor: |
+  Table(rows=3, cols=3, default=0) — пустая таблица,
+  Table(matrix) — из списка списков,
+  Table("1,2;3,4") — из строки (строки через ';', элементы через ',').
+example: |
+  t = Table(3, 3, 0)
+  t.set(0, 0, 1)
+  t.highlight_cell(0, 0, "yellow")
+  wait(600)
+
+commands:
+  set:
+    signature: "set(row, col, value)"
+    desc: "Присвоить ячейке значение"
+  highlight_cell:
+    signature: "highlight_cell(row, col, color)"
+    desc: "Подсветить ячейку"
+  unhighlight_cell:
+    signature: "unhighlight_cell(row, col)"
+    desc: "Снять подсветку ячейки"
+  highlight_row:
+    signature: "highlight_row(row, color)"
+    desc: "Подсветить строку целиком"
+  unhighlight_row:
+    signature: "unhighlight_row(row)"
+    desc: "Снять подсветку строки"
+  highlight_col:
+    signature: "highlight_col(col, color)"
+    desc: "Подсветить столбец целиком (индексы с конца — как в vector)"
+  unhighlight_col:
+    signature: "unhighlight_col(col)"
+    desc: "Снять подсветку столбца"
+
+queries:
+  - get
+  - rows
+  - cols

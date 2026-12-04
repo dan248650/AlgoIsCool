@@ -11,7 +11,7 @@
 <div class="MainHeader">
     <div class="header-left">
         <p class="Logo">AlgoIsCool</p>
-        <button class="HelpButton" id="helpButton">Как это работает?</button>
+        <a class="HelpButton" id="helpButton" href="{{ url_for('docs.index') }}">Как это работает?</a>
     </div>
     <div class="header-right">
         <div class="settings-dropdown">
@@ -151,10 +151,6 @@
         if (!e.target.closest('.settings-dropdown')) {
             document.getElementById('settingsMenu')?.classList.remove('show');
         }
-    });
-
-    document.getElementById('helpButton')?.addEventListener('click', () => {
-        alert("AlgoIsCool - это платформа для визуализации алгоритмов. Каждый алгоритм представлен в виде анимации, что делает обучение наглядным и интересным!");
     });
 
     document.getElementById('profileBtn')?.addEventListener('click', () => {

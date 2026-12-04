@@ -1,0 +1,23 @@
+constructor: |
+  Tree(data) — дерево из словаря:
+  {"nodes": [...], "edges": [...], "root_id": id}
+  root_id можно не указывать — корнем станет центр графа.
+  Рёбра всегда интерпретируются как «родитель -> ребёнок».
+properties:
+  root_id: "id корневого узла"
+
+commands:
+  add_child:
+    signature: "add_child(parent_id, value, label=None)"
+    desc: "Добавить ребёнка к узлу (id генерируется автоматически)"
+  remove_leaf:
+    signature: "remove_leaf(node_id)"
+    desc: "Удалить лист; для не-листа и корня — ошибка"
+  highlight_path:
+    signature: "highlight_path(from_id, to_id, color)"
+    desc: "Подсветить путь между узлами (через общий предок)"
+
+queries:
+  - children_of
+  - value_of
+  - neighbors

@@ -1,0 +1,17 @@
+{% extends 'docs/base.html' %}
+{% block title %}Оглавление{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Документация AlgoIsCool</h1>
+  <p>Наглядная визуализация алгоритмов: структуры данных, язык описания алгоритмов и управление воспроизведением. Если вы здесь впервые — начните с раздела «Начало работы».</p>
+  <a class="hero-btn" href="{{ url_for('docs.section_page', slug='start') }}">Начать знакомство →</a>
+</section>
+<div class="cards">
+  {% for s in sections %}
+  <a class="card" href="{{ url_for('docs.section_page', slug=s.slug) }}">
+    <span class="card-title">{{ s.title }}</span>
+    <span class="card-desc">{{ s.description }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

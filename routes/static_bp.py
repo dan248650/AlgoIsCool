@@ -85,7 +85,7 @@ def serve_assets(filename):
 
 @static_bp.route('/favicon.ico')
 def favicon():
-    favicon_path = os.path.join(current_app.config['BASE_DIR'], 'static', 'favicon.ico')
+    favicon_path = os.path.join(current_app.config['BASE_DIR'], 'static', 'assets', 'images', 'favicon.ico')
     if os.path.exists(favicon_path):
         return send_file(favicon_path, mimetype='image/x-icon')
     return '', 204

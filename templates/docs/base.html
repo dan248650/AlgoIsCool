@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Документация{% endblock %} · AlgoIsCool</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles/docs/docs.css') }}">
+</head>
+<body>
+<header class="docs-header">
+  <div class="docs-logo-group">
+    <a class="docs-logo" href="{{ url_for('static_routes.home_page') }}">AlgoIsCool</a>
+    <a class="docs-logo" href="{{ url_for('docs.index') }}">&nbsp;· Документация</a>
+  </div>
+  <nav class="docs-nav">
+    {% for s in sections %}
+    <a href="{{ url_for('docs.section_page', slug=s.slug) }}"
+       {% if s.slug == current_slug %}class="active"{% endif %}>{{ s.title }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main class="docs-main">
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

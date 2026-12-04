@@ -1,0 +1,70 @@
+{% extends 'docs/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="docs-layout">
+  <aside class="docs-sidebar">
+    <div class="docs-toc-card">
+      <p class="docs-toc-title">Структуры</p>
+      <ul>
+        {% for s in structures %}
+        <li><a href="#{{ s.anchor }}">{{ s.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+  <article class="docs-content">
+    {% for s in structures %}
+    <section class="structure-card" id="{{ s.anchor }}">
+      <h2>{{ s.name }}</h2>
+
+      <p class="constructor"><code>{{ s.constructor }}</code></p>
+
+      {% if s.properties %}
+      <h3>Свойства DSL</h3>
+      <ul class="props">
+        {% for prop, desc in s.properties.items() %}
+        <li><code>{{ prop }}</code> — {{ desc }}
+            <span class="muted">(только чтение)</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <h3>Команды</h3>
+      <table class="methods">
+        <tr><th>Метод</th><th>Сигнатура</th><th>Описание</th></tr>
+        {% for c in s.commands %}
+        <tr>
+          <td><code>{{ c.name }}</code></td>
+          <td><code>{{ c.signature }}</code></td>
+          <td>{{ c.desc }}
+            {% if not c.filled %}<span class="badge unfilled">не заполнено</span>{% endif %}
+            {% if c.inherited %}<span class="badge inherited">унаследовано</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      <h3>Запросы</h3>
+      <table class="methods">
+        <tr><th>Метод</th><th>Сигнатура</th><th>Описание</th></tr>
+        {% for q in s.queries %}
+        <tr>
+          <td><code>{{ q.name }}</code></td>
+          <td><code>{{ q.signature }}</code></td>
+          <td>{{ q.desc }}
+            {% if not q.filled %}<span class="badge unfilled">не заполнено</span>{% endif %}
+            {% if q.inherited %}<span class="badge inherited">унаследовано</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+
+      {% if s.example %}
+      <h3>Пример</h3>
+      <pre class="dsl-example"><code>{{ s.example }}</code></pre>
+      {% endif %}
+    </section>
+    {% endfor %}
+  </article>
+</div>
+{% endblock %}
